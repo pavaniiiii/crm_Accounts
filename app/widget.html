@@ -24,12 +24,12 @@
       
         var config = {
             // Replace with your actual app name
-          report_name: "All_Time_Trackers" // Replace with your actual report name
+          report_name: "Follow_Up_Report" // Replace with your actual report name
         };
 
            ZOHO.CREATOR.DATA.getRecords(config).then(function(response) {
           // Handle the response
-           console.log("test");
+           console.log("test")
           console.log(response);  // Log the response for debugging
           displayData(response);  // Function to display the data in the HTML
         }).catch(function(error) {
@@ -56,5 +56,4 @@
 
   </script>
 </body>
-
 </html>
