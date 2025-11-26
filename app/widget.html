@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoho Creator Data Fetch Widget</title>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body onload="fetchProducts()">
+  <h2>Data from Zoho Creator</h2>
+  <div id="data-display">
+    <!-- Fetched data will be displayed here -->
+  </div>
+
+  <!-- Zoho Creator Widget SDK -->
+  <script src="https://js.zohostatic.com/creator/widgets/version/2.0/widgetsdk-min.js"></script>
+  <script>
+    // Wait for the Zoho Creator SDK to load
+
+     function fetchProducts() {
+      console.log("Fetching products");
+      
+        var config = {
+            // Replace with your actual app name
+          report_name: "All_Time_Trackers" // Replace with your actual report name
+        };
+
+           ZOHO.CREATOR.DATA.getRecords(config).then(function(response) {
+          // Handle the response
+           console.log("test");
+          console.log(response);  // Log the response for debugging
+          displayData(response);  // Function to display the data in the HTML
+        }).catch(function(error) {
+          console.error('Error fetching data:', error); // Log errors if any
+        });
+      }
+
+
+    // Function to display the data in the page
+    function displayData(response) {
+      const dataDisplayDiv = document.getElementById('data-display');
+      if (response && response.data && response.data.length > 0) {
+        let output = '<ul>';
+        response.data.forEach(record => {
+          // Adjust field names as per your Zoho Creator form
+          output += `<li>${record.Name} - ${record.Time}</li>`;
+        });
+        output += '</ul>';
+        dataDisplayDiv.innerHTML = output;
+      } else {
+        dataDisplayDiv.innerHTML = 'No records found.';
+      }
+    }
+
+  </script>
+</body>
+
+</html>
